@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>同一句話，四種語氣｜WORD UP · 12.17 v4</title>
+  <title>同一句話，四種語氣｜WORD UP · 12.17 v5</title>
   <style>
 /* KIAO Brand Design Tokens — 產出 HTML 時複製進 <style>
    來源：Figma「Rebranding - UI Direction」Brand Guideline（27_Color / 28_Color Palette / 29_Gradience）
@@ -86,7 +86,7 @@ button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min
 button:disabled{cursor:default}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue-300);outline-offset:3px}
 button:active:enabled{transform:translateY(1px)}
-main{width:100%;max-width:680px;margin:0 auto;padding:var(--gap) var(--side) 12px;display:flow-root;background:var(--kiao-white);border-radius:var(--radius-card-lg)}
+main{width:100%;max-width:680px;margin:0 auto;padding:24px var(--side) 12px;display:flow-root;background:var(--kiao-white);border-radius:var(--radius-card-lg)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
 header img{display:block;width:clamp(98px,29vw,144px);height:auto;flex:none}
 h1{font-size:clamp(14px,3.9vw,18px);letter-spacing:1px;text-align:right;line-height:1.5;font-weight:700;text-wrap:balance}
@@ -102,11 +102,11 @@ h1{font-size:clamp(14px,3.9vw,18px);letter-spacing:1px;text-align:right;line-hei
 .playing #study .wave i{animation:voice .58s var(--d) ease-in-out infinite alternate}
 .playing #study .speaker{background:var(--blue);color:white}
 @keyframes voice{0%{transform:scaleY(.32)}55%{transform:scaleY(1.2)}100%{transform:scaleY(.64)}}
-.stage{aspect-ratio:16/9;position:relative}
-#overview{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px 7.1111px}
-#overview img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
-.stage>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:16px}
-.stage>img{object-fit:contain}
+/* Let the two image rows reserve their own height in mobile WebViews.
+   Matching the gutter ratio to the artwork keeps the caption still on selection. */
+#overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7.1111px;align-items:start}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:16px}
+#overview img{min-width:0;border-radius:8px}
 .arrive{animation:reveal .18s ease-out}
 @keyframes reveal{from{opacity:.3}to{opacity:1}}
 #caption{min-height:56px;display:grid;align-content:center;justify-items:center;padding:12px 0;font-size:15px;text-align:center;line-height:1.55;letter-spacing:1px;text-wrap:pretty}
@@ -136,6 +136,7 @@ h1{font-size:clamp(14px,3.9vw,18px);letter-spacing:1px;text-align:right;line-hei
 }
 @media(max-height:820px){:root{--gap:12px}#caption{padding:8px 0;min-height:48px}}
 @media(max-height:680px){:root{--gap:8px}.choice{min-height:68px}.translation{margin-top:0}}
+@media(max-width:599px){.question{margin-bottom:16px}}
 @media(max-width:350px){header{gap:8px}h1{font-size:13px;letter-spacing:0}#replay{font-size:clamp(20px,7.25vw,25px)}}
 @media (hover:hover){
  .choice:enabled:not([aria-pressed=true]):hover,#retry:hover{background:var(--blue-50);color:var(--blue-600)}
