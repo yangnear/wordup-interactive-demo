@@ -152,6 +152,23 @@ h1{font-size:clamp(14px,3.9vw,18px);letter-spacing:1px;text-align:right;line-hei
 }
 
 </style>
+<style>
+@media screen and (max-width:880px){
+  main{padding:11px 10px 8px;max-width:540px}
+  header{margin-bottom:10px}
+  .question{margin-bottom:10px}
+  #openingSentence,#replay{font-size:clamp(22px,6.9vw,30px);min-height:44px}
+  .translation{margin:0;font-size:16px}
+  .stage{margin:auto;max-width:clamp(180px,calc((100vh - 274px)*16/9),100%)}
+  #caption{font-size:15px;min-height:54px;line-height:1.4;letter-spacing:0;padding:7px 0 10px}
+  #choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .choice{padding:7px 1px;min-height:62px;gap:3px;border-radius:12px}
+  .choice strong{font-size:clamp(14px,4.2vw,19px)}
+  .choice small{font-size:clamp(13px,3.8vw,15px);letter-spacing:0}
+  .choice[aria-pressed=true] .tick{width:17px;height:17px;right:4px}
+  .tick svg{width:14px;height:14px}
+}
+</style>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
